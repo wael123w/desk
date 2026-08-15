@@ -47,8 +47,14 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          Remove-Item -Recurse -Force build, dist -ErrorAction SilentlyContinue
+          Remove-Item -Recurse -Force build, dist, release -ErrorAction SilentlyContinue
           New-Item -ItemType Directory -Force -Path build, dist | Out-Null
+
+          $projectRoot = (Get-Location).Path
+          $assetsPath = Join-Path $projectRoot 'assets'
+          if (-not (Test-Path $assetsPath -PathType Container)) {
+            throw "Assets directory not found: $assetsPath"
+          }
 
           $args = @(
             '--clean',
@@ -59,7 +65,7 @@ jobs:
             '--distpath', 'dist',
             '--workpath', 'build/pyinstaller',
             '--specpath', 'build',
-            '--add-data', 'assets;assets',
+            '--add-data', "$assetsPath;assets",
             '--hidden-import', 'PySide6.QtWebEngineWidgets',
             '--hidden-import', 'PySide6.QtWebEngineCore',
             '--hidden-import', 'PySide6.QtSvg',
@@ -72,9 +78,11 @@ jobs:
             'main.py'
           )
 
+          Write-Host "Project root: $projectRoot"
+          Write-Host "Assets path: $assetsPath"
           python -m PyInstaller @args
 
-          $exe = Join-Path (Get-Location) 'dist/AI Desktop Studio.exe'
+          $exe = Join-Path $projectRoot 'dist/AI Desktop Studio.exe'
           if (-not (Test-Path $exe)) {
             throw 'PyInstaller completed without producing the expected EXE.'
           }
