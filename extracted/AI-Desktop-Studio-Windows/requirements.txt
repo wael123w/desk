@@ -1,0 +1,27 @@
+# ==============================================================================
+# AI Desktop Studio — Production Dependencies (Python 3.11+)
+# Commercial Windows Native Desktop Application
+# ==============================================================================
+
+# GUI Framework (Qt 6 for Python)
+PySide6>=6.6.0
+PySide6-Addons>=6.6.0
+PySide6-Essentials>=6.6.0
+
+# AI SDKs and REST Clients
+google-genai>=0.1.1
+google-generativeai>=0.8.3
+requests>=2.31.0
+httpx>=0.27.0
+aiohttp>=3.9.0
+
+# Security, Cryptography & Windows DPAPI Key Storage
+cryptography>=42.0.0
+
+# Data, Templates & File Handling
+jinja2>=3.1.3
+pydantic>=2.6.0
+pillow>=10.2.0
+
+# Windows Build, Packaging & Executable Generation
+pyinstaller>=6.4.0

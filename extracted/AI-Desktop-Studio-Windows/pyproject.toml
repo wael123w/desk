@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-desktop-studio"
+version = "1.0.0"
+description = "Commercial Windows Native Desktop Studio for AI Website, Image, and Video Generation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Commercial License" }
+authors = [
+    { name = "AI Desktop Studio Technologies Ltd.", email = "support@aidesktopstudio.com" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: Microsoft :: Windows",
+    "Environment :: Win32 (MS Windows)",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Multimedia :: Video"
+]
+dependencies = [
+    "PySide6>=6.6.0",
+    "google-genai>=0.1.1",
+    "requests>=2.31.0",
+    "httpx>=0.27.0",
+    "cryptography>=42.0.0",
+    "pillow>=10.2.0"
+]
+
+[project.gui-scripts]
+ai-desktop-studio = "app.main:main"

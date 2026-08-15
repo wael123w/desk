@@ -1,0 +1,50 @@
+; ==============================================================================
+; NSIS Script — AI Desktop Studio Setup Installer
+; Target Output: dist/installer/AI Desktop Studio Setup (NSIS).exe
+; ==============================================================================
+
+!include "MUI2.nsh"
+!include "x64.nsh"
+
+Name "AI Desktop Studio Pro"
+OutFile "..\dist\installer\AI Desktop Studio Setup.exe"
+InstallDir "$PROGRAMFILES64\AI Desktop Studio"
+InstallDirRegKey HKLM "Software\AIDesktopStudio" "Install_Dir"
+RequestExecutionLevel user
+
+!define MUI_ABORTWARNING
+!define MUI_ICON "..\assets\icon.ico"
+!define MUI_UNICON "..\assets\icon.ico"
+
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_LICENSE "..\LICENSE"
+!insertmacro MUI_PAGE_DIRECTORY
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+
+!insertmacro MUI_LANGUAGE "English"
+
+Section "AI Desktop Studio (required)" SecCore
+  SetOutPath "$INSTDIR"
+  File /r "..\dist\AI Desktop Studio\*.*"
+
+  WriteRegStr HKLM "Software\AIDesktopStudio" "Install_Dir" "$INSTDIR"
+  
+  CreateDirectory "$SMPROGRAMS\AI Desktop Studio"
+  CreateShortcut "$SMPROGRAMS\AI Desktop Studio\AI Desktop Studio.lnk" "$INSTDIR\AI Desktop Studio.exe"
+  CreateShortcut "$SMPROGRAMS\AI Desktop Studio\Uninstall.lnk" "$INSTDIR\uninstall.exe"
+  CreateShortcut "$DESKTOP\AI Desktop Studio.lnk" "$INSTDIR\AI Desktop Studio.exe"
+
+  WriteUninstaller "$INSTDIR\uninstall.exe"
+SectionEnd
+
+Section "Uninstall"
+  RMDir /r "$INSTDIR"
+  Delete "$SMPROGRAMS\AI Desktop Studio\*.*"
+  RMDir "$SMPROGRAMS\AI Desktop Studio"
+  Delete "$DESKTOP\AI Desktop Studio.lnk"
+  DeleteRegKey HKLM "Software\AIDesktopStudio"
+SectionEnd
