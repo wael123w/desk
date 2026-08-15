@@ -27,9 +27,18 @@ jobs:
             echo "ZIP file not found: $ZIP"
             exit 1
           fi
+          rm -rf extracted
           mkdir -p extracted
           unzip -o "$ZIP" -d extracted
-          find extracted -type f | head -50
+          echo "ZIP extracted successfully."
+          echo "Extracted files:"
+          find extracted -type f -print
+
+      - name: Remove Python cache files
+        shell: bash
+        run: |
+          find extracted -type d -name '__pycache__' -prune -exec rm -rf {} + || true
+          find extracted -type f -name '*.pyc' -delete || true
 
       - name: Commit extracted files
         shell: bash
