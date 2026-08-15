@@ -1,0 +1,46 @@
+name: Extract ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'AI-Desktop-Studio-Windows.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract AI Desktop Studio ZIP
+        shell: bash
+        run: |
+          set -e
+          ZIP="AI-Desktop-Studio-Windows.zip"
+          if [ ! -f "$ZIP" ]; then
+            echo "ZIP file not found: $ZIP"
+            exit 1
+          fi
+          mkdir -p extracted
+          unzip -o "$ZIP" -d extracted
+          find extracted -type f | head -50
+
+      - name: Commit extracted files
+        shell: bash
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add extracted
+          if git diff --cached --quiet; then
+            echo "No extracted files to commit."
+            exit 0
+          fi
+          git commit -m "Extract AI Desktop Studio ZIP"
+          git push
